@@ -3,9 +3,11 @@
 A single-page creative portfolio built around two masks: a **red** one and a **blue** one.
 Plain HTML, CSS and JavaScript — no build step, no dependencies.
 
+**Live site: [hollow-black.vercel.app](https://hollow-black.vercel.app)** — deployed on Vercel, redeploys on every push to `main`.
+
 ## View it
 
-Open `index.html` in a browser. Fonts load from Google Fonts, so you need an internet connection.
+Open the live site above, or open `index.html` in a browser. Fonts load from Google Fonts, so you need an internet connection.
 
 ## What's on the page
 
