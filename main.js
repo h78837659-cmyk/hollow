@@ -73,12 +73,26 @@ function maskStage({ section, mask, fog, smoke, spark, core = [1, 1], bottomPad 
   }, { threshold: .7 }).observe(section);
 
   // once the pointer has moved, the mask stays wherever it was last (no recentring)
+  // touch screens: no cursor, so the mask follows a finger dragging it (grabbed by its .grip)
+  let dragging = false, downAt = null;
+  mask.addEventListener('pointerdown', e => {
+    downAt = [e.clientX, e.clientY];
+    if (finePointer) return;
+    dragging = true;
+    try { e.target.setPointerCapture(e.pointerId); } catch {} // keep the finger's moves even if it slides off the mask
+  });
+  const endDrag = () => (dragging = false);
+  mask.addEventListener('pointerup', endDrag); mask.addEventListener('pointercancel', endDrag);
   section.addEventListener('pointermove', e => {
-    if (!finePointer) return;
+    if (!finePointer && !dragging) return;
     const r = section.getBoundingClientRect();
     touched = true; m.tx = e.clientX - r.left; m.ty = e.clientY - r.top;
   });
-  mask.addEventListener('click', () => (forceRage = !forceRage)); // tap toggle for touch screens
+  // a tap (not the end of a drag) toggles calm / rage
+  mask.addEventListener('click', e => {
+    if (downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 8) return;
+    forceRage = !forceRage;
+  });
   // 1x resolution on purpose: soft fog needs no retina detail and this keeps it cheap
   const sizeFog = () => { fog.width = section.offsetWidth; fog.height = section.offsetHeight; };
   sizeFog(); addEventListener('resize', sizeFog);

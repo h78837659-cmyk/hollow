@@ -60,7 +60,8 @@ img { display: block; max-width: 100%; }
 .loader__bar span { display: block; height: 100%; background: var(--duo); transform-origin: left; transform: scaleX(0); }
 .loader__tag { font-family: var(--serif); font-style: italic; font-size: 1.2rem; opacity: .8; }
 @keyframes breathe { 50% { transform: scale(1.05); } }
-body.is-loaded .loader__inner, body.is-loaded .loader__seam { opacity: 0; }
+body.is-loaded .loader__inner { opacity: 0; }
+body.is-loaded .loader__seam { animation: none; opacity: 0; } /* the blink animation would otherwise keep it visible */
 body.is-loaded .loader__half--red { transform: translateX(-101%); transition-delay: .2s; }
 body.is-loaded .loader__half--blue { transform: translateX(101%); transition-delay: .2s; }
 body.is-loaded .loader { pointer-events: none; }
@@ -319,6 +320,39 @@ body.is-loaded .loader { pointer-events: none; }
 .slash.in path { stroke-dashoffset: 0; }
 .slash--history { top: -4rem; right: 2%; }
 .slash--work { top: -4rem; right: 2%; }
+
+/* ---------- touch: grab handles so a finger can drag the masks (no page scroll while dragging) ---------- */
+.grip { position: absolute; inset: 0; touch-action: none; }
+.abyss__mask { pointer-events: none; } /* its frame is wide (flames); only the face itself is grabbable */
+.abyss__mask .grip { inset: 4% 32%; pointer-events: auto; }
+
+/* ---------- phones ---------- */
+@media (max-width: 640px) {
+  .nav { padding: 1rem; }
+  .nav.is-scrolled { padding-block: .7rem; }
+  .nav__brand { font-size: 1.15rem; }
+  .hero__serif, .abyss__serif { top: 14%; font-size: 1.35rem; }
+  .hero__meta, .abyss__meta { bottom: 2.6rem; font-size: .68rem; }
+  .abyss__cta { padding: .7rem 1rem; }
+  .marquee { padding: .8rem 0; }
+  .marquee__track { font-size: 1.8rem; gap: 1.2rem; }
+  .history, .work { padding-block: 5rem; }
+  .history__head, .work__head { margin-bottom: 2.5rem; }
+  .row { grid-template-columns: 2.6rem 1fr; gap: .2rem .8rem; padding: 1.3rem .2rem; }
+  .row__num { font-size: 1.6rem; }
+  .row__meta, .row__desc { grid-column: 2; }
+  .row__desc { font-size: 1rem; }
+  .slash { width: 54px; }
+  .slash--history, .slash--work { top: -3.2rem; right: 0; }
+  .stat { padding: 1.6rem 1rem; }
+  .stat b { font-size: 3.2rem; }
+  .contact { padding-top: 6rem; }
+  .contact__mask { width: 42vw; }
+  .contact__mask--red { left: 1%; }
+  .contact__mask--blue { right: 1%; }
+  .contact__links { gap: .5rem 1.1rem; font-size: .72rem; }
+  .loader__inner { bottom: 12vh; }
+}
 
 /* ---------- accessibility ---------- */
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
