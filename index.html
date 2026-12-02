@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HOLLOW — Creative Designer</title>
+<meta name="description" content="Portfolio of a late-night creative designer and developer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/calm-sm.png">
+</head>
+<body class="is-loading">
+
+<div class="grain" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="duoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b3001b"/><stop offset="1" stop-color="#0a2bc2"/></linearGradient></defs></svg>
+
+<!-- loader: split face, red half | blue half -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__half loader__half--red"><img src="assets/calm-sm.png" alt=""></div>
+  <div class="loader__half loader__half--blue"><img src="assets/blue-calm-sm.png" alt=""></div>
+  <span class="loader__seam"></span>
+  <div class="loader__inner">
+    <div class="loader__count"><span id="count">000</span></div>
+    <div class="loader__bar"><span id="loadBar"></span></div>
+    <p class="loader__tag">two faces &middot; one hollow</p>
+  </div>
+</div>
+
+<span class="progress" id="progress" aria-hidden="true"></span>
+<header class="nav">
+  <a href="#top" class="nav__brand">HOLLOW<sup>®</sup></a>
+  <nav class="nav__links">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <span class="nav__time" id="clock">00:00</span>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero__serif reveal"><span>Late night</span> <em>design project</em></p>
+    <h1 class="hero__title">
+      <span class="line"><span class="split">CREATIVE</span></span>
+      <span class="line line--outline"><span class="split">DESIGNER</span></span>
+    </h1>
+    <canvas class="hero__fog" id="fog" aria-hidden="true"></canvas>
+    <div class="hero__mask" id="heroMask">
+      <div class="morph" role="img" aria-label="White and crimson mask that turns from calm to rage"></div>
+    </div>
+    <div class="hero__meta">
+      <p>Designer &amp; developer<br>crafting brands, interfaces<br>and motion after dark.</p>
+      <p class="hero__hint">↳ you are the mask — take it to the edge</p>
+      <p class="hero__scroll">Scroll <span>↓</span></p>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track" id="marquee">
+      <span>UI / UX</span><i>✦</i><span>BRANDING</span><i>✦</i><span>MOTION</span><i>✦</i><span>3D</span><i>✦</i><span>WEB DEV</span><i>✦</i><span>ART DIRECTION</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- ABOUT / HISTORY -->
+  <section class="history" id="about">
+    <span class="orb orb--red" aria-hidden="true"></span><span class="orb orb--blue" aria-hidden="true"></span>
+    <div class="history__head">
+      <h2 class="big"><span class="line"><span class="split">WORKING</span></span><span class="line line--blue"><span class="split">HISTORY</span></span></h2>
+      <svg class="slash slash--history" viewBox="0 0 130 170" aria-hidden="true"><path d="M22 12 Q44 86 26 158"/><path d="M62 6 Q84 86 66 164"/><path d="M102 12 Q124 86 106 158"/></svg>
+      <p class="history__intro reveal">I build loud, emotional digital work — identities with teeth, interfaces with a pulse. <em>Two faces:</em> the calm one that plans every pixel, and the one that breaks the grid.</p>
+    </div>
+    <ol class="rows">
+      <li class="row reveal" data-peek="assets/calm-sm.png">
+        <span class="row__num">01</span><span class="row__title shine">Independent Practice</span><span class="row__meta">2022 — Now</span>
+        <span class="row__desc">Branding, web &amp; motion for founders and artists.</span>
+      </li>
+      <li class="row reveal" data-peek="assets/blue-calm-sm.png">
+        <span class="row__num">02</span><span class="row__title shine">Creative Collaborations</span><span class="row__meta">2020 — 2022</span>
+        <span class="row__desc">Studios, labels and agencies across 3 continents.</span>
+      </li>
+      <li class="row reveal" data-peek="assets/rage-sm.png">
+        <span class="row__num">03</span><span class="row__title shine">Experimental Lab</span><span class="row__meta">Always</span>
+        <span class="row__desc">WebGL, generative type and late-night side quests.</span>
+      </li>
+    </ol>
+    <img class="peek" id="peek" src="assets/calm-sm.png" alt="" aria-hidden="true">
+  </section>
+
+  <!-- STATS: counters, red | blue -->
+  <section class="stats" aria-label="In numbers">
+    <div class="stat reveal"><b data-count="6">0</b><sup>+</sup><span>Years after dark</span></div>
+    <div class="stat reveal"><b data-count="120">0</b><sup>+</sup><span>Projects shipped</span></div>
+    <div class="stat reveal"><b data-count="40">0</b><sup>+</sup><span>Clients worldwide</span></div>
+    <div class="stat reveal"><b data-count="12">0</b><sup>×</sup><span>Awards &amp; features</span></div>
+  </section>
+
+  <!-- BEYOND: blue page (replaces the old Every Mood scroll); the blue mask is the cursor here -->
+  <section class="abyss" id="beyond">
+    <canvas class="abyss__fog" id="blueFog" aria-hidden="true"></canvas>
+    <p class="abyss__serif reveal"><span>The other</span> <em>face of the work</em></p>
+    <h2 class="abyss__title">
+      <span class="line"><span class="split">BEYOND</span></span>
+      <span class="line line--outline"><span class="split">THE MASK</span></span>
+    </h2>
+    <div class="abyss__mask" id="blueMask">
+      <div class="morph morph--blue" role="img" aria-label="White and blue mask that turns from calm to rage"></div>
+    </div>
+    <div class="abyss__meta">
+      <p>Open for freelance<br>&amp; collaborations<br>worldwide — 2026</p>
+      <p class="abyss__hint">↳ take it to the left or bottom edge</p>
+      <a class="abyss__cta" href="mailto:hello@example.com" data-magnet>Start a project <span>→</span></a>
+    </div>
+  </section>
+
+  <!-- MARQUEE (blue, runs the other way) -->
+  <div class="marquee marquee--blue" aria-hidden="true">
+    <div class="marquee__track">
+      <span>STRATEGY</span><i>✦</i><span>IDENTITY</span><i>✦</i><span>INTERACTION</span><i>✦</i><span>CREATIVE CODE</span><i>✦</i><span>3D MOTION</span><i>✦</i><span>LAUNCH</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- WORK -->
+  <section class="work" id="work">
+    <div class="work__head">
+      <h2 class="big"><span class="line"><span class="split">SELECTED</span></span><span class="line line--duo"><span class="split">WORK</span></span></h2>
+      <p class="reveal">(04) projects — 2024/26</p>
+      <svg class="slash slash--work" viewBox="0 0 130 170" aria-hidden="true"><path d="M22 12 Q44 86 26 158"/><path d="M62 6 Q84 86 66 164"/><path d="M102 12 Q124 86 106 158"/></svg>
+    </div>
+    <div class="cards">
+      <a class="card card--red reveal" href="#">
+        <div class="card__art"><img src="assets/calm-sm.png" alt="" class="card__calm"><img src="assets/rage-sm.png" alt="" class="card__rage"><span>01</span></div>
+        <div class="card__info"><h3 class="shine">Crimson OS</h3><p>Product design · UI kit</p></div>
+      </a>
+      <a class="card card--blue reveal" href="#">
+        <div class="card__art"><img src="assets/blue-calm-sm.png" alt="" class="card__calm"><img src="assets/blue-rage-sm.png" alt="" class="card__rage"><span>02</span></div>
+        <div class="card__info"><h3 class="shine">Abyss Records</h3><p>Identity · Motion</p></div>
+      </a>
+      <a class="card card--blue reveal" href="#">
+        <div class="card__art"><img src="assets/blue-calm-sm.png" alt="" class="card__calm"><img src="assets/blue-rage-sm.png" alt="" class="card__rage"><span>03</span></div>
+        <div class="card__info"><h3 class="shine">Cold Signal</h3><p>Editorial · Web</p></div>
+      </a>
+      <a class="card card--red reveal" href="#">
+        <div class="card__art"><img src="assets/calm-sm.png" alt="" class="card__calm"><img src="assets/rage-sm.png" alt="" class="card__rage"><span>04</span></div>
+        <div class="card__info"><h3 class="shine">Night Shift</h3><p>Campaign · 3D</p></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTACT: split red | blue -->
+  <section class="contact" id="contact">
+    <p class="contact__serif reveal"><em>Got a project with teeth?</em></p>
+    <a href="mailto:hello@example.com" class="contact__mail" data-magnet><span>LET&#39;S TALK</span><span>LET&#39;S TALK</span></a>
+    <p class="contact__sub reveal">hello@example.com</p>
+    <p class="contact__links reveal"><a href="#">Instagram</a><a href="#">Behance</a><a href="#">LinkedIn</a><a href="#top">Back to top ↑</a></p>
+    <p class="contact__copy">© 2026 Hollow</p>
+    <div class="contact__name" aria-hidden="true">HOLLOW</div>
+    <img src="assets/rage-sm.png" alt="" class="contact__mask contact__mask--red">
+    <img src="assets/blue-rage-sm.png" alt="" class="contact__mask contact__mask--blue">
+  </section>
+
+</main>
+
+<script src="main.js"></script>
+</body>
+</html>
