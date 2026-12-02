@@ -1,0 +1,9 @@
+# source videos are large; the site only needs the sprite sheets
+*.mp4
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+node_modules/
